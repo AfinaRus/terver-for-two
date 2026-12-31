@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Тервер для тебя ♥</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8ff;color:#302747;font:16px/1.55 'Segoe UI',Arial,sans-serif}main,header{width:min(1040px,92%);margin:auto}header,.row,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding:23px 0;font-weight:800;font-size:21px;letter-spacing:-.7px}svg{vertical-align:middle}button,.pick{cursor:pointer;border:none;background:none;color:inherit;font:600 15px 'Segoe UI',Arial;padding:12px 16px;border-radius:14px;transition:.16s}button:hover,.pick:hover{transform:translateY(-2px);background:#eee9fc}button:focus-visible,summary:focus-visible{outline:3px solid #ee6581}button:disabled{cursor:default;transform:none;opacity:.65}.pill,.pick{background:white;border:1px solid #e6dff3}
+.hero{background:linear-gradient(125deg,#ebe4ff,#f9dfef);position:relative;overflow:hidden;border-radius:28px;padding:38px 44px;isolation:isolate}canvas{position:absolute;height:100%;right:0;bottom:0;image-rendering:pixelated;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 29%)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.055em;line-height:1.13;margin:10px 0 12px}h2{font-size:27px;line-height:1.18;letter-spacing:-.8px;margin:9px 0}h3{font-size:20px;letter-spacing:-.5px}small,.muted,footer{color:#706883;font-size:14px}strong,.tag{color:#7048af}.tag{font:bold 13px monospace;letter-spacing:1.1px;text-transform:uppercase}.hero p{max-width:48%;color:#56466d;font-size:17px}.primary{background:#6943bb;color:white;padding:15px 23px;box-shadow:0 4px #4e308d}.primary:hover{background:#5733a6}.hero .primary{margin-top:23px}.row{margin:28px 0 15px}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}nav button{background:white;border:1px solid #e7e0f3;padding:10px 0 12px;font-size:21px;display:grid;gap:3px;justify-items:center}nav small{font-weight:500;font-size:13px}.done{background:#def6eb!important;color:#215b47}.active{outline:2px solid #7750bf;outline-offset:-2px;background:#eee7ff;color:#6038ab}.active small{color:inherit}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;margin-top:24px}article,aside,dialog{background:white;border-radius:24px;border:1px solid #e9e2f4;padding:26px;box-shadow:0 5px 15px #54387805}aside{text-align:center;background:#ffeff3;border-color:#f6dce7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}aside p{color:#79556b;max-width:260px}aside button{color:#9e375e}.line{width:100%;text-align:left;padding:14px 5px;border-bottom:1px solid #efeaf7;border-radius:8px;font-size:16px}.line:last-child{border:0}.line span:nth-child(2){flex:1}.num{display:grid;place-items:center;background:#f1edfc;color:#6943bb;border-radius:12px;width:36px;height:36px;font:700 15px monospace}.line small{white-space:nowrap}footer{text-align:center;padding:25px 0 40px}dialog{color:inherit;width:min(620px,96%);max-height:91dvh;padding:28px}dialog::backdrop{background:#21193f80;backdrop-filter:blur(4px)}dialog p,details,.formula{margin:16px 0}.formula,details{padding:16px;border-radius:16px;background:#f3eeff;overflow-wrap:anywhere}.formula{font-size:19px;color:#573495;font-weight:600}summary{cursor:pointer;font-weight:600}details p{margin-bottom:0}.answer{display:block;width:100%;text-align:left;background:#f6f3fd;margin:8px 0}.album{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.album button{background:#f7ecf6;padding:14px 0}.photo{max-width:100%;max-height:44vh;border-radius:14px}.center{text-align:center}.right{background:#dbf8e9}.wrong{background:#ffe3ea}.close{font-size:22px;padding:4px 12px}#timer{font:600 15px monospace;color:#6943bb}#notice{color:#9e375e}body:has(dialog[open]){overflow:hidden}
+@media(max-width:950px){canvas{right:-55px;height:90%}.hero{padding:30px}.grid{grid-template-columns:1.6fr 1fr}}
+@media(max-width:760px){.hero{padding:24px 22px 178px}.hero p{max-width:100%;font-size:16px}canvas{height:185px;right:0;mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 20%);mask-composite:intersect}.hero .primary{margin-top:14px}.grid{grid-template-columns:1fr;gap:14px;margin-top:18px}nav{grid-template-columns:repeat(5,1fr);gap:8px}nav button{padding:6px;gap:0;font-size:18px}article,aside,dialog{padding:19px}header{font-size:18px;padding:16px 0}.pill{padding:10px;font-size:14px}.row{margin:19px 0 12px}.line{font-size:15px;gap:8px}.tag{font-size:12px}h2{font-size:24px}.hero h1{font-size:clamp(29px,8.5vw,40px)}.line small{font-size:12px}.num{width:29px;height:32px}}
+</style>
+<header><div><svg width="30" height="27" viewBox="0 0 11 10"><path fill="#f06488" d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"/><path fill="#ffc4d7" d="M1 2h2v1H2v1H1Z"/></svg> Тервер для тебя</div><button class="pill" onclick="album()">♡ &nbsp; Награды <span id="score"></span></button></header>
+<main><section class="hero"><canvas width="186" height="96" aria-label="Два котика в шарфах под зимним небом"></canvas>
+<div class="tag">1 — 10 января 2027</div><h1>Давай по чуть-чуть</h1><p>Час в день, одна тема и маленький сюрприз от меня. Я верю в тебя, любимый!</p><button class="primary" id="start" onclick="resume()"></button></section>
+<div class="row"><h3>Твои 10 дней</h3><span class="muted" id="status"></span></div><nav id="days"></nav><div class="grid"><article id="plan"></article><aside id="gift"></aside></div>
+<footer>Базовые вопросы по теории вероятностей · Прогресс хранится в этом браузере<div id="notice"></div></footer></main>
+<dialog id="modal"><div class="line"><strong id="label"></strong><button id="timer" onclick="tickToggle()"></button><button class="close" aria-label="Закрыть" onclick="el('modal').close()">×</button></div><div id="body"></div></dialog>
+<script>
+const el=id=>document.getElementById(id)
+function landscape(){
+ const g=document.querySelector('canvas').getContext('2d')
+ function r(x,y,w,h,c){g.fillStyle=c;g.fillRect(Math.floor(x),Math.floor(y),w,h)}
+ let seed=341,rand=()=> (seed=seed*16807%2147483647)/2147483647
+ let sky=g.createLinearGradient(0,0,0,75)
+ ;['#bcb3fa','#f6c4df','#ffdec9'].forEach((s,i)=>sky.addColorStop(i/2,s))
+ r(0,0,186,96,sky)
+ for(let i=0;i<80;i++){let x=rand()*186,y=rand()*65;r(x,y,1,1,'#fff');if(i%8===0){r(x-1,y,3,1,'white');r(x,y-2,1,5,'white')}}
+ for(let y=-10;y<=10;y++){let a=Math.round(Math.sqrt(100-y*y));r(150-a,19+y,2*a,1,'#fff3cd')}
+ for(let [x,y] of [[45,29],[133,25],[7,40],[154,37],[61,12]]){
+ for(let i=0;i<9;i++)r(x+i*3,y-Math.sin(i*.4)*4,6,5,'#ffeced');r(x-5,y+2,37,2,'#ffeced')}
+ for(let j=0;j<3;j++)for(let x=0;x<186;x++){
+ let h=54+j*10+7*Math.sin(x/16+j*4)+3*Math.cos(x/6)+rand()*2
+ r(x,h,1,50,['#cca8de','#b59ad8','#9c89cf'][j])}
+ function pine(x,y,h,c){r(x,y-h,2,h,c);for(let i=0;i<h-3;i++){let a=Math.floor(i*.24+2-(i%7)*-.45-2);r(x-a,y-h+i,2*a+1,1,c);if(i%7===6)r(x-a,y-h+i,2*a+1,1,'#e1d6ff')}}
+ for(let i=0;i<47;i++)pine(rand()*186,81,12+Math.floor(rand()*21),'#9784c9')
+ for(let x=0;x<186;x++)r(x,75+Math.sin(x/16)*3,1,30,'#e4dfff')
+ ;[[39,82,45],[57,84,30],[166,82,36],[183,85,55],[14,86,32]].forEach(a=>pine(...a,'#7564ad'))
+ for(let x=0;x<186;x++)r(x,82+Math.cos(x/12)*2,1,20,'#fff8ff')
+ for(let i=0;i<45;i++)r(rand()*186,85+rand()*10,3,1,'#e4dfff')
+ r(68,85,76,2,'#d7cdef')
+ function sprite(x,y,s,p,z=1,flip=false){s.split('/').forEach((l,j)=>[...l].forEach((v,i)=>{if(p[v])r(x+(flip?l.length-i-1:i)*z,y+j*z,z,z,p[v])}))}
+ let cat='.....##.......##./.....#a#.....#a#./.....#ab#####ba#./.....#aaaaaaaaa#./....#aaaaaaaaaaa#/....#aaaaa#aa#aa#/....#aaabbaaaaaa#/....#aaaaaa#b#aa#/.....#aaaaaaaaa#./......#########../.....#ccccccccc#./.....#cc#cccccc#./.##..#cc#aaaaa#../#aa#.#cc#aaaaaa#./#aa##aaa#aaa#a#a#/.#aaaaaa#aaa#a#a#/..###############'
+ sprite(71,52,cat,{'#':'#443458',a:'#ffb978',b:'#ee777c',c:'#f45579'},2)
+ sprite(103,52,cat,{'#':'#443458',a:'#fff9e9',b:'#f89d96',c:'#8594ea'},2,true)
+ sprite(94,32,'.rrr.rrr./rwwrrrrrr/rwrrrrrrr/rrrrrrrrr/.rrrrrrr./..rrrrr../...rrr.../....r....',{r:'#ef527c',w:'#ffcfda'},2)
+}
+landscape()
+const course=`События и шансы|Б1|Начни с двух кружков. Где у них общая часть и сколько раз ты её посчитал?
+Исход — один возможный результат опыта. Событие — набор исходов. Для честного кубика A «чётное» содержит 2, 4, 6, а B «больше трёх» содержит 4, 5, 6. В объединении четыре числа. Если сложить размеры групп, 4 и 6 попадут туда дважды.
+P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+Для трёх событий сложи одиночные вероятности, вычти все попарные пересечения и верни тройное. Точка внутри всех трёх получила вес 3 − 3 + 1 = 1. Для n событий знаки так же чередуются. Считать по доле исходов можно при равновероятности.
+Из 20 фото на 12 есть ты, на 9 есть я, на 5 мы вместе. Какова вероятность, что на случайном фото есть хотя бы один из нас? А что нас обоих нет?
+16/20 и 4/20. Нарисуй области с числами 7, 5, 4 и ещё 4 снаружи.
+Когда P(A ∪ B) равна сумме вероятностей?|При пересечении вероятности ноль|Всегда при независимости|Если P(A) = P(B)|Вычитаемое должно быть нулём. Даже два независимых события могут произойти вместе.
+Выведи включения-исключения для трёх событий.|Разбей рисунок на области. Проверь веса точек, попавших в одно, два и три события. Получатся 1, 2 − 1 и 3 − 3 + 1.
+Ты начал. Я знаю, как сложно бывает просто сесть. Давай сегодня выберем по одной любимой фотке друг друга?
+~
+Байес и условия|Б2 · Б3|Как новая подсказка меняет наши шансы?
+Если известно B, оставь только исходы из B. При P(B) > 0 доля A внутри B равна P(A ∩ B) / P(B). Отсюда P(A ∩ B) = P(A ∣ B)P(B). При независимости P(A ∩ B) = P(A)P(B).
+P(A) = Σ P(Hᵢ)P(A ∣ Hᵢ) • P(Hⱼ ∣ A) = P(Hⱼ)P(A ∣ Hⱼ) / P(A)
+Гипотезы Hᵢ разбивают все исходы на непересекающиеся группы положительной вероятности. Сложи вклады групп — получишь полную вероятность. Для Байеса раздели вклад нужной группы на сумму всех вкладов, если она положительна.
+Наугад выбрали одну из двух коробок. В первой 8 шоколадных конфет из 10, во второй 2 из 10. Вытянули шоколадную. Каков шанс, что выбрали первую?
+Вклады равны 0,5 × 0,8 = 0,4 и 0,5 × 0,2 = 0,1. Искомая доля 0,4 / 0,5 = 0,8.
+Что стоит в знаменателе Байеса для P(H ∣ A)?|P(H)|P(A)|P(A ∣ H)|После наблюдения A именно оно задаёт новую группу исходов.
+Выведи обе формулы из определения условной вероятности.|Разложи A на непересекающиеся A ∩ Hᵢ. Примени формулу умножения. Запиши вероятность A ∩ Hⱼ в двух порядках и раздели на P(A).
+Вчера ты начал, сегодня вернулся. Мне это особенно нравится. Обнимаю крепко-крепко.
+~
+От исхода к числу|Б5 · Б13|У двух бросков монеты четыре исхода. Почему значений у числа орлов всего три?
+Случайная величина X каждому исходу ставит в соответствие число. Для двух независимых честных бросков числа 0, 1, 2 имеют вероятности ¼, ½, ¼. Функция распределения F(x) собирает всю вероятность до x включительно.
+F(x) = P(X ≤ x) • E[X] = Σ xᵢpᵢ
+F не убывает, непрерывна справа и на бесконечностях стремится к 0 и 1 соответственно. Это следует из вложенности событий и непрерывности вероятности. Размер скачка в x равен P(X = x). Ожидание — взвешенное среднее, конечное при Σ |xᵢ|pᵢ < ∞. Оно линейно даже для зависимых величин.
+Нарисуй F для числа орлов. Найди F(0,5), F(1) и E[X].
+До нуля F равна 0, на [0,1) равна ¼, на [1,2) равна ¾, затем 1. Ответы ¼, ¾ и 0 × ¼ + 1 × ½ + 2 × ¼ = 1.
+Чему равно P(a < X ≤ b) при a < b?|F(b) + F(a)|F(a) − F(b)|F(b) − F(a)|Из всех исходов до b убираем все исходы до a включительно.
+Почему F непрерывна справа? Может ли среднее быть невозможным исходом?|При xₙ ↓ x события {X ≤ xₙ} убывают к {X ≤ x}. Их вероятности сходятся к F(x). Среднее честного кубика 3,5 никогда не выпадает.
+Три дня уже есть! Давай на прогулке по очереди сфотографируем то, что второй обычно не замечает.
+~
+Испытания Бернулли|Б4 · Б6 · Б10 · Б11|Как перейти от одного броска к целой серии?
+В опыте Бернулли индикатор I равен 1 при успехе и 0 иначе. P(I = 1) = p. Поскольку I² = I, получаем E[I] = E[I²] = p. Дисперсия измеряет средний квадрат разброса вокруг среднего.
+D(X) = E[(X − EX)²] = E[X²] − (EX)² • D(I) = p(1 − p)
+В n независимых опытах с одинаковым p число успехов S — сумма индикаторов. P(S = k) = C(n,k)pᵏ(1 − p)ⁿ⁻ᵏ, где C(n,k) выбирает места успехов. По линейности ES = np. Из независимости исчезают смешанные ковариации, поэтому DS = np(1 − p).
+Четыре честных независимых броска. Найди шанс ровно двух орлов, среднее и дисперсию их числа.
+Успешных пар мест 4 × 3 / 2 = 6. Шанс 6/16, среднее 4 × ½ = 2, дисперсия 4 × ¼ = 1.
+Если удвоить X, как изменится D(X)?|Увеличится вдвое|Увеличится вчетверо|Останется прежней|Отклонение удвоится, затем мы возведём его в квадрат.
+Выведи вычислительную формулу дисперсии и моменты биномиального закона.|Раскрой квадрат и вынеси константу EX из ожидания. Для суммы индикаторов отдельно поясни, где нужна независимость. Для среднего хватает линейности.
+Если бы я могла выбрать любой исход сегодняшнего вечера, я бы выбрала кино с тобой. Фильм за тобой!
+~
+Зависимость и связь|Б7 · Б12 · Б18 · Б19|Могут ли две величины быть связаны, если корреляция нулевая?
+Для дискретной пары независимость означает, что каждая клетка таблицы P(X = x, Y = y) равна произведению итогов соответствующих строки и столбца. Тогда E[XY] = EX · EY при конечных вторых моментах. Обратный вывод опасен.
+Cov(X,Y) = E[XY] − EX · EY • ρ = Cov(X,Y) / √(DX · DY)
+Ковариация — среднее произведение отклонений. Для пары с плотностью f вычисляй E[XY] как двойной интеграл xy f(x,y) по плоскости. Корреляция определена при положительных конечных дисперсиях и лежит от −1 до 1 по Коши–Буняковскому. D(X + Y) = DX + DY + 2Cov(X,Y).
+X равновероятно принимает −1, 0, 1. Пусть Y = X². Посчитай ковариацию и проверь независимость по клетке (0,0).
+EX = E[X³] = 0 по симметрии, значит Cov = 0. В клетке 1/3, а произведение итогов 1/9. Y полностью известна по X.
+Что следует из нулевой ковариации при конечных вторых моментах?|D(X + Y) = DX + DY|X и Y независимы|EX = EY|В формуле дисперсии суммы исчезает смешанный член. Нелинейная связь может сохраниться.
+Докажи, что независимость влечёт некоррелированность.|Подставь произведение вероятностей в двойную сумму для E[XY]. Она распадается на две суммы. Для плотностей аналогично с интегралами. Приведи контрпример для обратного утверждения.
+Половина пути! Давай сделаем паузу и запишем друг другу по смешному голосовому на десять секунд.
+~
+Плотность и площадь|Б14 · Б15 · Б16 · Б17|Вероятность прячется в площади под графиком. Высота может быть даже больше единицы.
+У абсолютно непрерывной величины F(x) равна интегралу неотрицательной плотности f от −∞ до x. Вся площадь равна 1. Тогда F′ = f почти всюду и вероятность отдельной точки равна нулю. Для независимой пары с совместной плотностью f(x,y) = fₓ(x)fᵧ(y) почти всюду, и наоборот.
+E[X] = ∫ x f(x) dx • X ∼ U[a,b] ⇒ EX = (a+b)/2, DX = (b−a)²/12
+Интеграл берём по всей прямой при конечном E|X|. У равномерного закона на [a,b], a < b, высота 1/(b−a), вне отрезка ноль. Интегрируя x и x² с этой высотой, получим EX и E[X²] = (a²+ab+b²)/3. Вычти квадрат среднего.
+Автобус приходит равномерно через 0–12 минут. Найди шанс ждать меньше 3 минут, среднее и дисперсию.
+Площадь 3 × 1/12 = 1/4. Среднее 6 минут. Дисперсия 144/12 = 12 квадратных минут.
+Какова плотность внутри равномерного отрезка [0, ¼]?|¼|1|4|Высота 4 даёт прямоугольник площади 1.
+Выведи оба момента U[a,b] и объясни критерий независимости для плотностей.|Подставь пределы в x²/2 и x³/3, раздели на длину отрезка. Для независимости объясни, как интеграл произведения по прямоугольнику распадается на две вероятности.
+Сложный кусочек позади. Давай выберем место, куда сходим вместе после экзамена?
+~
+Большие числа|Б8 · Б9|Почему среднее многих наблюдений обычно ближе к цели?
+Если квадрат отклонения хотя бы ε², он вносит в среднее как минимум ε², умноженное на вероятность такого события. Так из конечной дисперсии получаем оценку Чебышёва для любого ε > 0.
+P(|X − EX| ≥ ε) ≤ DX / ε²
+Для независимых одинаково распределённых Xᵢ со средним μ и конечной дисперсией σ² среднее Mₙ имеет EMₙ = μ и DMₙ = σ²/n. Поэтому вероятность отклониться от μ хотя бы на ε ограничена σ²/(nε²) → 0. Это сходимость по вероятности. Достаточно и попарной некоррелированности при общем среднем и равномерно ограниченных дисперсиях.
+У каждого замера дисперсия 4. Для 100 независимых одинаково распределённых замеров оцени шанс ошибки среднего хотя бы на 0,5.
+Дисперсия среднего 4/100. Делим на 0,5² и получаем верхнюю границу 0,16. Точную вероятность не нашли.
+Что произойдёт с дисперсией среднего при увеличении числа независимых одинаковых по закону замеров в 4 раза?|Уменьшится в 2 раза|Уменьшится в 4 раза|Увеличится в 4 раза|Дисперсия суммы растёт как n, деление суммы на n даёт множитель 1/n².
+Докажи ЗБЧ Чебышёва. В какой строке нужна некоррелированность?|Запиши среднее как сумму, найди его ожидание и дисперсию. Без ковариаций дисперсии складываются. Для каждого фиксированного ε > 0 примени оценку и перейди к пределу.
+Целая неделя. Если какой-то день пришлось пропустить, он всё равно засчитывается, когда ты вернёшься. Я за тебя.
+~
+Гаусс и ЦПТ|Б20 · Б22 · Б23|Среднее приближается к константе. А какую форму имеют колебания вокруг неё?
+У нормального закона N(μ,σ²) при σ > 0 плотность симметрична относительно μ. Среднее μ, дисперсия σ². Плотность равна exp(−(x−μ)²/(2σ²)) / (σ√(2π)). Вычти среднее и раздели на стандартное отклонение, чтобы получить N(0,1).
+(Sₙ − nμ) / (σ√n) → по распределению N(0,1)
+ЦПТ применима к сумме n независимых одинаково распределённых величин с конечной положительной дисперсией σ². При каждом x функция распределения нормированной суммы стремится к Φ(x). Гауссовский вектор — тот, у которого любая линейная комбинация координат нормальна, включая константы. Для такого вектора нулевая ковариация пары означает независимость этой пары.
+У слагаемых μ = 3, σ = 2. Для суммы 100 таких независимых одинаково распределённых величин запиши нормировку и оцени P(S ≤ 320) по ЦПТ.
+ES = 300, стандартное отклонение 20. Получаем (S − 300)/20. Граница 1, поэтому ответ приближённо Φ(1) ≈ 0,8413.
+Достаточно ли нормальности каждой координаты для гауссовского вектора?|Нет|Да|Только при равных средних|Возьми стандартное нормальное X и Y = ±X с независимым честным знаком. Обе координаты нормальны, но сумма имеет атом в нуле и не постоянна.
+Чем отличаются ЗБЧ и ЦПТ? Почему в знаменателе корень?|ЗБЧ даёт концентрацию среднего у μ. ЦПТ описывает предельный закон масштабированных отклонений. Дисперсия суммы nσ², поэтому её стандартное отклонение σ√n.
+Выбирай песню для нашей маленькой победы. Предлагаю один трек потанцевать, даже если мы сейчас в разных комнатах.
+~
+Прогноз и Йенсен|Б21 · Б24|Если часть информации уже известна, как обновить среднее?
+Для дискретного Y при P(Y = y) > 0 усредни X внутри группы Y = y. Значения по группам образуют случайную величину E[X ∣ Y]. В общем случае для интегрируемой X это функция от Y с теми же интегралами, что у X, на каждом событии из σ(Y). Она определена почти наверное однозначно.
+E[E[X ∣ Y]] = E[X] • φ(EX) ≤ E[φ(X)]
+Вторая формула — неравенство Йенсена для выпуклой функции на интервале значений X при существовании конечных ожиданий. Опорная прямая в EX лежит ниже графика. Возьми ожидание обеих частей, и линейный член с X − EX исчезнет. Для вогнутой функции знак обратный.
+Честный кубик. Y сообщает чётность. Найди средние по двум группам, затем проверь Йенсена для квадрата на всём кубике.
+Нечётная группа даёт 3, чётная 4, их среднее 3,5. Квадрат среднего 12,25 меньше среднего квадратов 91/6.
+Если X независима от Y и интегрируема, чему равно E[X ∣ Y]?|Y|X|EX почти наверное|Новая информация не меняет среднее ни в одной группе положительной вероятности.
+Докажи Йенсена для дифференцируемой выпуклой функции.|При m = EX запиши φ(x) ≥ φ(m) + φ′(m)(x − m). Подставь X и возьми ожидание. Объясни, почему для квадрата это просто DX ≥ 0.
+Осталась одна репетиция. Хочу услышать, как ты объясняешь самую трудную тему своими словами. Я принесу чай.
+~
+Пробный билет|Б1 · Б12 · Б14 · Б17 · Б24|Пять вопросов из базовой демоверсии. Лист, ручка и немного тишины.
+Раздели лист на пять частей. Подготовь ответы без подсказок. На каждый вопрос отведи четыре минуты. ① Формула включений-исключений. ② Независимость дискретных случайных величин. ③ Плотность и её свойства. ④ Вывод ожидания и дисперсии равномерного закона. ⑤ Неравенство Йенсена.
+На каждый ответ дай определение, условия и пример или вывод.
+Проверь, что можешь объяснить каждый символ в своей записи. Сверяйся с разбором только после устного ответа.
+Проговори все пять ответов без конспекта. На каждый потрать до трёх минут. Затем сравни с опорными пунктами.
+① Суммы вероятностей пересечений с чередованием знаков начиная с плюса. ② Для всех x,y совместная вероятность равна произведению маргинальных. ③ f ≥ 0 почти всюду, интеграл 1, F — интеграл до x. ④ Интегрируй x и x² с весом 1/(b−a), получи (a+b)/2 и после вычитания квадрата среднего (b−a)²/12. ⑤ Для выпуклой φ при конечных ожиданиях φ(EX) ≤ Eφ(X). Объясни через опорную прямую.
+Какое утверждение выдержит уточняющий вопрос?|Плотность всегда ≤ 1|Для независимости надо проверить все клетки таблицы|Для выпуклой функции φ(EX) ≥ Eφ(X)|Одной подходящей клетки мало. Равенство должно выполняться для каждой пары значений.
+Сколько ответов ты можешь повторить целиком? Выбери самый слабый и расскажи его заново.|Дай себе по баллу за каждый полный ответ. Если в каком-то осталась только формула, вернись к дням 1, 5, 6 или 9. Закрой конспект и повтори вывод.
+Десять из десяти. Я очень тобой горжусь. Давай закроем ноутбук и устроим вечер вдвоём. Люблю тебя ♥`.split('\n~\n').map(s=>s.split('\n').map((v,i)=>[0,6,7].includes(i)?v.split('|'):v))
+const key='terver-two-2027-v1'
+let progress=Array(10).fill(0),d=0,photos=[],part=0,seconds=0,until=0
+try{progress=JSON.parse(localStorage.getItem(key))||progress}catch{}
+const done=i=>progress[i]===15
+d=progress.findIndex((v,i)=>!done(i));if(d<0)d=9
+const giftIcon='<svg width="110" height="96" viewBox="0 0 56 48" shape-rendering="crispEdges"><ellipse cx="28" cy="45" rx="23" ry="2" fill="#edcfdf"/><path fill="#ad426b" d="M25 14H13V5h3V2h8v3h3v5h2V5h3V2h8v3h3v9h8v11h-3v20H8V25H5V14h8V9h5v5h5v-4h-3V7h-2v3h-5v4zm8 0h5V7h-3v3h-2z" fill-rule="evenodd"/><path fill="#ff91a9" d="M7 16h42v7H7zm3 10h36v17H10z"/><path fill="#e96389" d="M10 26h36v3H10zm32 3h4v14h-4z"/><path fill="#ffe5aa" d="M24 16h8v7h-8zm0 10h8v17h-8z"/><path fill="#fff3ef" d="M9 17h12v2H9zm3 13h2v7h-2z"/><path fill="#ef7192" d="M0 5h2V3h2v2h2v2H4v2H2V7H0zm50 27h2v-2h2v2h2v2h-2v2h-2v-2h-2z"/></svg>'
+const steps=()=>d===9?['Подготовить билет','Ответить вслух','Уточняющий вопрос','Оценить себя']:['Разобраться в теории','Решить на бумаге','Пройти мини-тест','Ответить вслух']
+const mins=()=>d===9?[20,20,5,15]:[20,15,10,15]
+function render(){
+ let n=progress.filter((_,i)=>done(i)).length
+ el('score').textContent=n+'/10'
+ el('status').textContent=n===10?'Все дни пройдены ♥':'Пройдено '+n+' из 10'
+ el('days').innerHTML=course.map((a,i)=>'<button title="'+a[0][0]+'" aria-pressed="'+(i===d)+'" class="'+(i===d?'active ':'')+(done(i)?'done':'')+'" onclick="d='+i+';render()">'+(i+1)+'<small>'+(done(i)?'✓':'янв')+'</small></button>').join('')
+ el('start').textContent=done(d)?'Открыть награду  ♡':(progress[d]?'Продолжить':'Начать')+' день '+(d+1)+'  →'
+ let [title,refs,desc]=course[d][0]
+ el('plan').innerHTML='<div class="tag">День '+(d+1)+' · 60 мин · '+refs+'</div><h2>'+title+'</h2><p class="muted" style="margin-bottom:10px">'+desc+'</p>'+steps().map((t,i)=>'<button class="line" onclick="lesson('+i+')"><span class="num '+(progress[d]&1<<i?'done':'')+'">'+(progress[d]&1<<i?'✓':i+1)+'</span><span>'+t+'</span><small>'+mins()[i]+' мин　›</small></button>').join('')
+ el('gift').innerHTML=giftIcon+'<h3>'+(done(d)?'Подарок открыт!':'Сюрприз дня')+'</h3><p>'+(done(d)?'Твоя записка ждёт тебя в альбоме.':'Пройди четыре шага, чтобы открыть записку от меня.')+'</p><button onclick="'+(done(d)?'reward('+d+')':'album()')+'">'+(done(d)?'Посмотреть ♡':'Мои награды →')+'</button>'
+}
+function show(label,html,min=0){
+ until=0;seconds=min*60;el('timer').hidden=!min;tick()
+ el('label').textContent=label;el('body').innerHTML=html
+ if(!el('modal').open)el('modal').showModal()
+ el('modal').scrollTop=0
+}
+function tick(){
+ if(until){seconds=Math.max(0,Math.ceil((until-Date.now())/1000));if(!seconds)until=0}
+ el('timer').textContent=seconds?(until?'Ⅱ ':'▶ ')+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'):'Время вышло'
+}
+function tickToggle(){until=until?0:Date.now()+seconds*1000;tick()}
+setInterval(tick,500);el('modal').onclose=()=>until=0
+function resume(){if(done(d))return reward(d);lesson(steps().findIndex((_,i)=>!(progress[d]&1<<i)))}
+const extra=[
+['P(A)=0,6 и P(B)=0,7. Каково минимальное пересечение?','0','0,3','0,6',1,'Объединение не больше 1, значит 1,3 − P(A ∩ B) ≤ 1.'],
+['Два несовместных события положительной вероятности независимы?','Да','Только при равных шансах','Нет',2,'Пересечение пусто, а произведение вероятностей положительно.'],
+['Что равно скачку F в точке t?','P(X = t)','P(X < t)','P(X > t)',0,'Вычти левый предел F(t−) из F(t).'],
+['Сколько способов получить два успеха в пяти опытах?','20','10','5',1,'Выбери два места из пяти. Порядок этих двух мест ничего не меняет.'],
+['Что произойдёт с Cov(X,Y), если к X прибавить 5?','Вырастет на 5','Удвоится','Ничего',2,'При центрировании прибавка исчезнет.'],
+['Если X имеет плотность, чему равно P(X = 2)?','0','f(2)','F(2)',0,'Интеграл по одной точке равен нулю.'],
+['Чебышёв дал верхнюю границу 1,4. Что можно заключить?','Условия нарушены','Событие достоверно','Оценка не улучшает границу 1',2,'Правая часть может быть больше 1, тогда полезнее тривиальная граница.'],
+['Какова дисперсия нормированной суммы в ЦПТ для каждого n?','1','n','1/n',0,'Деление на σ√n делит дисперсию на nσ².'],
+['Что даёт Йенсен для √X при X ≥ 0 и конечном EX?','E√X ≥ √EX','E√X ≤ √EX','Всегда равенство',1,'Корень — вогнутая функция.'],
+['Как меняется дисперсия U[a,b], если длину отрезка утроить?','В 9 раз','В 3 раза','Не меняется',0,'В формуле стоит квадрат длины.']
+]
+let round=0
+function lesson(i){
+ round=0
+ part=i
+ let [info,a,b,c,q,sol,test,oral]=course[d]
+ let reveal=s=>'<details><summary>Сверить ответ</summary><p>'+s+'</p></details>'
+ let html=[
+ '<p>'+a+'</p><div class="formula">'+b+'</div><p>'+c+'</p>'+(d===9?'':'<p class="muted">Закрой текст рукой и восстанови формулу по памяти. Объясни, откуда взялось каждое слагаемое.</p>'),
+ '<p>'+q+'</p>'+reveal(sol),
+ '<p>'+test[0]+'</p>'+test.slice(1,4).map((ans,j)=>'<button class="answer" onclick="check(this,'+j+')">'+ans+'</button>').join('')+'<p id="feedback" aria-live="polite"></p>',
+ '<p>'+oral[0]+'</p>'+reveal(oral[1])+(d&&d!==9?'<p><strong>Вспомни вчерашнее</strong></p><p>'+course[d-1][7][0]+'</p>'+reveal(course[d-1][7][1]):'')
+ ]
+ show('День '+(d+1)+' · '+(i+1)+'/4','<h2>'+steps()[i]+'</h2>'+html[i]+'<p><button id="next" class="primary" onclick="complete()" '+(i===2?'disabled':'')+'>'+(['Разобрался','Сверил решение','Дальше','Ответил вслух'][i])+' →</button></p>',mins()[i])
+}
+function check(btn,j){
+ let ok=j===(round?extra[d][4]:[0,1,2,1,0,2,1,0,2,1][d])
+ btn.classList.add(ok?'right':'wrong')
+ el('feedback').textContent=(ok?'Верно! ':'Попробуй ещё раз. ')+(round?extra[d][5]:course[d][6][4])
+ if(ok){
+ el('next').disabled=false;document.querySelectorAll('.answer').forEach(e=>e.disabled=true)
+ if(!round){
+ el('next').textContent='Второй вопрос →'
+ el('next').onclick=()=>{
+ round=1
+ el('body').querySelector('p').textContent=extra[d][0]
+ document.querySelectorAll('.answer').forEach((e,i)=>{e.textContent=extra[d][i+1];e.disabled=false;e.className='answer'})
+ el('feedback').textContent=''
+ el('next').disabled=true;el('next').textContent='Дальше →';el('next').onclick=complete
+ }
+ }
+ }
+}
+function complete(){
+ progress[d]|=1<<part
+ try{localStorage.setItem(key,JSON.stringify(progress))}catch{el('notice').textContent='Браузер заблокировал сохранение. Прогресс доступен до закрытия страницы.'}
+ render();resume()
+}
+function reward(i){
+ let next=progress.findIndex((_,j)=>!done(j))
+ show('Награда · '+(i+1)+' января','<div class="center"><h2>Письмо для тебя ♡</h2>'+(photos[i]?'<img class="photo" src="'+photos[i]+'" alt="Фото дня">':giftIcon)+'<p>'+course[i][8]+'</p><button class="primary" onclick="el(\'modal\').close();d='+(next<0?i:next)+';render()">'+(next<0?'Все 10 дней пройдены ♥':'К плану дня '+(next+1))+'</button></div>')
+}
+function album(){
+ show('Наш альбом','<h2>Десять сюрпризов</h2><p>За каждый пройденный день открывается письмо. Возвращайся к нему когда захочешь.</p><div class="album">'+course.map((_,i)=>'<button '+(done(i)?'onclick="reward('+i+')" class="done"':'disabled')+'>'+(done(i)?'♥':'♡')+' '+(i+1)+'</button>').join('')+'</div><details><summary>Добавить наши фото · '+photos.length+'/10</summary><p>Выбери от 1 до 10 снимков JPEG, PNG или WebP сразу, по одному на день. Новый набор заменит предыдущий. В папке photos пропускай миниатюры с _thumb.</p><p class="muted">Снимки сохраняются только в этом браузере на этом устройстве. Код сайта и другие устройства их не получат. На общем устройстве их сможет увидеть любой с доступом к профилю.</p><input hidden type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" onchange="savePhotos([...this.files])"><button class="pick" onclick="el(\'files\').click()">Выбрать фото</button>'+(photos.length?'<button onclick="savePhotos([])">Убрать из альбома</button>':'')+'<p id="msg" role="status"></p></details>')
+}
+function dbAccess(files){
+ return new Promise((resolve,reject)=>{
+ let req=indexedDB.open('terver-album-2027',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('local')
+ req.onerror=()=>reject()
+ req.onsuccess=()=>{
+ let db=req.result,t=db.transaction('local',files?'readwrite':'readonly'),s=t.objectStore('local')
+ let r=files?s.put(files,'pics'):s.get('pics')
+ t.oncomplete=()=>{db.close();resolve(files||r.result||[])}
+ t.onabort=()=>{db.close();reject()}
+ }
+ })
+}
+function usePhotos(files){photos.forEach(u=>URL.revokeObjectURL(u));photos=files.map(f=>URL.createObjectURL(f))}
+async function savePhotos(files){
+ let msg=el('msg')
+ if(files.length>10||files.some(f=>!['image/jpeg','image/png','image/webp'].includes(f.type))){msg.textContent='Выбери до 10 снимков JPEG, PNG или WebP.';return}
+ try{
+ for(let f of files){let img=await createImageBitmap(f);img.close()}
+ await dbAccess(files);usePhotos(files);album();el('body').querySelector('details').open=true;el('msg').textContent=files.length?'Сохранено фото — '+files.length:'Фото убраны из альбома.'
+ }catch{msg.textContent='Не удалось сохранить снимки. Проверь файлы и разрешение браузера на локальное хранение.'}
+}
+dbAccess().then(usePhotos).catch(()=>{})
+render()
+</script></html>
