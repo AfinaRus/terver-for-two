@@ -8,12 +8,14 @@
 .hero{background:linear-gradient(125deg,#ebe4ff,#f9dfef);position:relative;overflow:hidden;border-radius:28px;padding:38px 44px;isolation:isolate}canvas{position:absolute;height:100%;right:0;bottom:0;image-rendering:pixelated;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 29%)}h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,4.4vw,60px);letter-spacing:-.055em;line-height:1.13;margin:10px 0 12px}h2{font-size:27px;line-height:1.18;letter-spacing:-.8px;margin:9px 0}h3{font-size:20px;letter-spacing:-.5px}small,.muted,footer{color:#706883;font-size:14px}strong,.tag{color:#7048af}.tag{font:bold 13px monospace;letter-spacing:1.1px;text-transform:uppercase}.hero p{max-width:48%;color:#56466d;font-size:17px}.primary{background:#6943bb;color:white;padding:15px 23px;box-shadow:0 4px #4e308d}.primary:hover{background:#5733a6}.hero .primary{margin-top:23px}.row{margin:28px 0 15px}nav{display:grid;grid-template-columns:repeat(10,1fr);gap:10px}nav button{background:white;border:1px solid #e7e0f3;padding:10px 0 12px;font-size:21px;display:grid;gap:3px;justify-items:center}nav small{font-weight:500;font-size:13px}.done{background:#def6eb!important;color:#215b47}.active{outline:2px solid #7750bf;outline-offset:-2px;background:#eee7ff;color:#6038ab}.active small{color:inherit}.grid{display:grid;grid-template-columns:1.85fr 1fr;gap:20px;margin-top:24px}article,aside,dialog{background:white;border-radius:24px;border:1px solid #e9e2f4;padding:26px;box-shadow:0 5px 15px #54387805}aside{text-align:center;background:#ffeff3;border-color:#f6dce7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}aside p{color:#79556b;max-width:260px}aside button{color:#9e375e}.line{width:100%;text-align:left;padding:14px 5px;border-bottom:1px solid #efeaf7;border-radius:8px;font-size:16px}.line:last-child{border:0}.line span:nth-child(2){flex:1}.num{display:grid;place-items:center;background:#f1edfc;color:#6943bb;border-radius:12px;width:36px;height:36px;font:700 15px monospace}.line small{white-space:nowrap}footer{text-align:center;padding:25px 0 40px}dialog{color:inherit;width:min(620px,96%);max-height:91dvh;padding:28px}dialog::backdrop{background:#21193f80;backdrop-filter:blur(4px)}dialog p,details,.formula{margin:16px 0}.formula,details{padding:16px;border-radius:16px;background:#f3eeff;overflow-wrap:anywhere}.formula{font-size:19px;color:#573495;font-weight:600}summary{cursor:pointer;font-weight:600}details p{margin-bottom:0}.answer{display:block;width:100%;text-align:left;background:#f6f3fd;margin:8px 0}.album{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:20px 0}.album button{background:#f7ecf6;padding:14px 0}.photo{max-width:100%;max-height:44vh;border-radius:14px}.center{text-align:center}.right{background:#dbf8e9}.wrong{background:#ffe3ea}.close{font-size:22px;padding:4px 12px}#timer{font:600 15px monospace;color:#6943bb}#notice{color:#9e375e}body:has(dialog[open]){overflow:hidden}
 @media(max-width:950px){canvas{right:-55px;height:90%}.hero{padding:30px}.grid{grid-template-columns:1.6fr 1fr}}
 @media(max-width:760px){.hero{padding:24px 22px 178px}.hero p{max-width:100%;font-size:16px}canvas{height:185px;right:0;mask-image:linear-gradient(transparent,#000 22%),linear-gradient(90deg,transparent,#000 20%);mask-composite:intersect}.hero .primary{margin-top:14px}.grid{grid-template-columns:1fr;gap:14px;margin-top:18px}nav{grid-template-columns:repeat(5,1fr);gap:8px}nav button{padding:6px;gap:0;font-size:18px}article,aside,dialog{padding:19px}header{font-size:18px;padding:16px 0}.pill{padding:10px;font-size:14px}.row{margin:19px 0 12px}.line{font-size:15px;gap:8px}.tag{font-size:12px}h2{font-size:24px}.hero h1{font-size:clamp(29px,8.5vw,40px)}.line small{font-size:12px}.num{width:29px;height:32px}}
+.tabs,.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.tabs button,.filters button{padding:10px 15px;background:#eee9fa;color:#5a4780}.tabs [aria-pressed=true],.filters [aria-pressed=true]{background:#6845b3;color:white}.tabs button:last-child{margin-left:auto}.ticket{border-top:1px solid #ede7f8;padding:15px 0;display:flex;align-items:center;gap:14px;justify-content:space-between}select{font:600 15px 'Segoe UI',sans-serif;max-width:100%;border:1px solid #dfd6f1;background:white;color:#473b63;border-radius:12px;padding:10px}.ticket select{min-width:145px}.r1{background:#dff7e9}.r2{background:#fff0cd}.r3{background:#ffe5ee}progress{accent-color:#7950c8;width:100%;height:17px;margin:6px 0 14px}.filters{margin:18px 0}.postcard{background:#fff6fa;border-radius:18px;padding:14px;margin:12px 0}.postcard img{display:block;margin:10px auto}.postcard p{text-align:left;margin-bottom:4px}.ticketLink{margin-top:12px;color:#6642ac;background:#f4effe;width:100%}
+@media(max-width:600px){.tabs button,.filters button{font-size:14px;padding:9px}.ticket{align-items:flex-start;flex-direction:column;gap:8px}.ticket select{width:100%}.tabs{gap:4px}.tabs button:last-child{margin-left:0}header{letter-spacing:-.9px}header .pill{font-size:13px}}
 </style>
 <header><div><svg width="30" height="27" viewBox="0 0 11 10"><path fill="#f06488" d="M1 1h3v1h1v1h1V2h1V1h3v1h1v3h-1v1H9v1H8v1H7v1H6v1H5V9H4V8H3V7H2V6H1V5H0V2h1Z"/><path fill="#ffc4d7" d="M1 2h2v1H2v1H1Z"/></svg> Тервер для тебя</div><button class="pill" onclick="album()">♡ &nbsp; Награды <span id="score"></span></button></header>
-<main><section class="hero"><canvas width="186" height="96" aria-label="Два котика в шарфах под зимним небом"></canvas>
+<main><div class="tabs"><button id="homeTab" aria-pressed="true" onclick="tab(false)">План</button><button id="ticketsTab" aria-pressed="false" onclick="tab(true)">Трекер билетов</button><button onclick="welcome()">♡ Письмо</button></div><div id="home"><section class="hero"><canvas width="186" height="96" aria-label="Два котика в шарфах под зимним небом"></canvas>
 <div class="tag">1 — 10 января 2027</div><h1>Давай по чуть-чуть</h1><p>Час в день, одна тема и маленький сюрприз от меня. Я верю в тебя, любимый!</p><button class="primary" id="start" onclick="resume()"></button></section>
 <div class="row"><h3>Твои 10 дней</h3><span class="muted" id="status"></span></div><nav id="days"></nav><div class="grid"><article id="plan"></article><aside id="gift"></aside></div>
-<footer>Базовые вопросы по теории вероятностей · Прогресс хранится в этом браузере<div id="notice"></div></footer></main>
+</div><section hidden id="tracker"></section><footer>Теория вероятностей · Прогресс хранится в этом браузере<div id="notice"></div></footer></main>
 <dialog id="modal"><div class="line"><strong id="label"></strong><button id="timer" onclick="tickToggle()"></button><button class="close" aria-label="Закрыть" onclick="el('modal').close()">×</button></div><div id="body"></div></dialog>
 <script>
 const el=id=>document.getElementById(id)
@@ -160,6 +162,7 @@ function render(){
  el('start').textContent=done(d)?'Открыть награду  ♡':(progress[d]?'Продолжить':'Начать')+' день '+(d+1)+'  →'
  let [title,refs,desc]=course[d][0]
  el('plan').innerHTML='<div class="tag">День '+(d+1)+' · 60 мин · '+refs+'</div><h2>'+title+'</h2><p class="muted" style="margin-bottom:10px">'+desc+'</p>'+steps().map((t,i)=>'<button class="line" onclick="lesson('+i+')"><span class="num '+(progress[d]&1<<i?'done':'')+'">'+(progress[d]&1<<i?'✓':i+1)+'</span><span>'+t+'</span><small>'+mins()[i]+' мин　›</small></button>').join('')
+ el('plan').innerHTML+='<button class="ticketLink" onclick="tab(true,d+1)">Билеты этого дня →</button>'
  el('gift').innerHTML=giftIcon+'<h3>'+(done(d)?'Подарок открыт!':'Сюрприз дня')+'</h3><p>'+(done(d)?'Твоя записка ждёт тебя в альбоме.':'Пройди четыре шага, чтобы открыть записку от меня.')+'</p><button onclick="'+(done(d)?'reward('+d+')':'album()')+'">'+(done(d)?'Посмотреть ♡':'Мои награды →')+'</button>'
 }
 function show(label,html,min=0){
@@ -220,16 +223,28 @@ function check(btn,j){
  }
 }
 function complete(){
+ const first=!done(d)
  progress[d]|=1<<part
  try{localStorage.setItem(key,JSON.stringify(progress))}catch{el('notice').textContent='Браузер заблокировал сохранение. Прогресс доступен до закрытия страницы.'}
- render();resume()
+ render()
+ if(first&&done(d)){
+  const refs=course[d][0][1].split(' · ')
+  const qs=tickets.filter(t=>refs.includes(t.id))
+  show('День '+(d+1)+' пройден',`<h2>Что запомнилось?</h2><p>Подарок уже открыт. Если хочешь, отметь, на что смог ответить без подсказки.</p>${qs.map(t=>`<div class="ticket"><div><strong>${t.id}</strong> · ${t.name}</div><select aria-label="Оценка ${t.id}" onchange="rate('${t.id}',+this.value)">${ratings.map((s,i)=>'<option value="'+i+'" '+(state(t)===i?'selected':'')+'>'+s+'</option>').join('')}</select></div>`).join('')}<p><button class="primary" onclick="reward(d)">Открыть подарок ♡</button></p>`)
+ }else resume()
+}
+function postcard(i){
+ if(!memories)return photos[i]?'<img class="photo" src="'+photos[i]+'" alt="Фото дня">':giftIcon
+ const [date,note,picture]=memories[i]
+ return `<div class="postcard"><strong>${date}</strong><img alt="Наше фото" class="photo" src="${picture}"><p>${note}</p></div>`
 }
 function reward(i){
  let next=progress.findIndex((_,j)=>!done(j))
- show('Награда · '+(i+1)+' января','<div class="center"><h2>Письмо для тебя ♡</h2>'+(photos[i]?'<img class="photo" src="'+photos[i]+'" alt="Фото дня">':giftIcon)+'<p>'+course[i][8]+'</p><button class="primary" onclick="el(\'modal\').close();d='+(next<0?i:next)+';render()">'+(next<0?'Все 10 дней пройдены ♥':'К плану дня '+(next+1))+'</button></div>')
+ show('Награда · '+(i+1)+' января','<div class="center"><h2>Письмо для тебя ♡</h2>'+postcard(i)+'<p>'+(memories?'День '+(i+1)+' пройден. Обнимаю тебя ♥':course[i][8])+'</p><button class="primary" onclick="el(\'modal\').close();d='+(next<0?i:next)+';render()">'+(next<0?'Все 10 дней пройдены ♥':'К плану дня '+(next+1))+'</button></div>')
 }
 function album(){
  show('Наш альбом','<h2>Десять сюрпризов</h2><p>За каждый пройденный день открывается письмо. Возвращайся к нему когда захочешь.</p><div class="album">'+course.map((_,i)=>'<button '+(done(i)?'onclick="reward('+i+')" class="done"':'disabled')+'>'+(done(i)?'♥':'♡')+' '+(i+1)+'</button>').join('')+'</div><details><summary>Добавить наши фото · '+photos.length+'/10</summary><p>Выбери от 1 до 10 снимков JPEG, PNG или WebP сразу, по одному на день. Новый набор заменит предыдущий. В папке photos пропускай миниатюры с _thumb.</p><p class="muted">Снимки сохраняются только в этом браузере на этом устройстве. Код сайта и другие устройства их не получат. На общем устройстве их сможет увидеть любой с доступом к профилю.</p><input hidden type="file" id="files" multiple accept="image/jpeg,image/png,image/webp" onchange="savePhotos([...this.files])"><button class="pick" onclick="el(\'files\').click()">Выбрать фото</button>'+(photos.length?'<button onclick="savePhotos([])">Убрать из альбома</button>':'')+'<p id="msg" role="status"></p></details>')
+ if(memories)el('body').querySelector('details').remove()
 }
 function dbAccess(files){
  return new Promise((resolve,reject)=>{
@@ -253,6 +268,53 @@ async function savePhotos(files){
  await dbAccess(files);usePhotos(files);album();el('body').querySelector('details').open=true;el('msg').textContent=files.length?'Сохранено фото — '+files.length:'Фото убраны из альбома.'
  }catch{msg.textContent='Не удалось сохранить снимки. Проверь файлы и разрешение браузера на локальное хранение.'}
 }
-dbAccess().then(usePhotos).catch(()=>{})
-render()
+const memories=null
+const topics=[[["Формула включений-исключений", 1, 38], ["Формула полной вероятности", 2, 38], ["Формула Байеса", 2, 39], ["Схема испытаний Бернулли", 4, 39], ["Математическое ожидание дискретной СВ", 3, 40], ["Дисперсия дискретной СВ", 4, 41], ["Ковариация и корреляция дискретных СВ", 5, 41], ["Неравенство Чебышёва", 7, 42], ["Закон больших чисел в форме Чебышёва", 7, 43], ["Матожидание и дисперсия распределения Бернулли", 4, 43], ["Матожидание и дисперсия биномиального распределения", 4, 44], ["Независимость дискретных СВ", 5, 44], ["Функция распределения и её свойства", 3, 45], ["Плотность распределения и её свойства", 6, 45], ["Независимость абсолютно непрерывных СВ", 6, 46], ["Матожидание абсолютно непрерывной СВ", 6, 46], ["Матожидание и дисперсия равномерного распределения", 6, 47], ["Ковариация непрерывных СВ", 5, 47], ["Некоррелируемость и независимость", 5, 48], ["Центральная предельная теорема", 8, 48], ["Условное математическое ожидание", 9, 49], ["Гауссовская случайная величина: плотность и моменты", 8, 49], ["Гауссовский случайный вектор", 8, 50], ["Неравенство Йенсена", 9, 51]], [["Дискретное вероятностное пространство. Включения-исключения", 1, 11], ["Геометрическая вероятность. Парадокс Бертрана", 1, 12], ["Условная вероятность и независимость. Формула умножения", 2, 14], ["Формула полной вероятности. Формула Байеса", 2, 15], ["Дискретная случайная величина. Функция распределения", 3, 16], ["Дискретный случайный вектор. Независимость компонентов", 5, 16], ["Сумма и разность независимых дискретных СВ", 5, 17], ["Математическое ожидание дискретной СВ", 3, 18], ["Дисперсия, ковариация и корреляция", 5, 19], ["Неравенства Маркова и Чебышёва. ЗБЧ Чебышёва", 7, 20], ["Теорема Пуассона", 4, 21], ["Вероятностное пространство", 1, 21], ["Случайная величина. Функция распределения", 3, 22], ["Абсолютно непрерывная СВ. Плотность распределения", 6, 23], ["Случайный вектор. Независимость компонентов", 5, 23], ["Функция распределения случайного вектора", 5, 24], ["Сумма и разность независимых абсолютно непрерывных СВ", 6, 25], ["Произведение и частное независимых абсолютно непрерывных СВ", 6, 25], ["Виды сходимости", 7, 26], ["Характеристическая функция", 7, 27], ["Закон больших чисел в форме Хинчина", 7, 28], ["Центральная предельная теорема", 8, 28], ["Теоремы Муавра - Лапласа", 8, 29], ["Гауссовская случайная величина и её свойства", 8, 29], ["Гауссовский вектор. Три эквивалентных определения", 8, 30], ["Независимость компонентов гауссовского вектора", 8, 31], ["Условное математическое ожидание", 9, 31], ["Свойства условного математического ожидания", 9, 32], ["Условная плотность", 9, 33], ["Неравенство Йенсена", 9, 34], ["Неравенство Йенсена для условных математических ожиданий", 9, 34], ["Условное математическое ожидание как наилучшая оценка", 9, 35], ["VaR — определение и примеры", 10, 35], ["Методы оценки VaR", 10, 36]], [["Размещения и сочетания", 1, 52], ["Свойства биномиальных коэффициентов", 1, 52], ["Пример трёх событий без независимости в совокупности", 2, 52], ["Классические дискретные распределения", 3, 53], ["Разность независимых пуассоновских СВ", 4, 53], ["Сумма и разность независимых геометрических СВ", 5, 54], ["Матожидание и дисперсия дискретных распределений", 4, 54], ["Схема Бернулли. Независимость экспериментов", 4, 55], ["Вероятность заданного количества исходов каждого типа", 2, 55], ["Некоррелируемые зависимые дискретные СВ", 5, 56], ["Преобразования случайной величины: сдвиг, умножение, степени", 3, 56], ["Строго монотонная функция от случайной величины", 3, 57], ["Моделирование методом Монте-Карло", 7, 57], ["Классические абсолютно непрерывные распределения", 6, 57], ["Сумма двух независимых экспоненциальных СВ", 6, 58], ["Некоррелируемые зависимые абсолютно непрерывные СВ", 5, 58], ["Матрица ковариаций", 5, 59], ["Матожидание непрерывных распределений", 6, 59], ["Характеристические функции: Бернулли и биномиальное", 4, 60], ["Характеристические функции: Пуассон и геометрическое", 7, 60], ["Характеристические функции: экспоненциальное и равномерное", 7, 60], ["Гауссовские СВ, не образующие гауссовский вектор", 8, 61], ["Условное матожидание компонента при известной сумме", 9, 61], ["Условное матожидание компонента гауссовского вектора", 9, 61], ["VaR для равномерного и нормального распределений", 10, 62], ["VaR для распределения Пуассона", 10, 62], ["Условное матожидание количества орлов", 9, 62], ["Некоррелируемые гауссовские СВ и гауссовский вектор", 8, 63]], [["Посадка деревьев за 6 дней", 1, 64], ["Наборы карт со всеми четырьмя мастями", 1, 64], ["Двое бросают монетку", 1, 64], ["Двое детей", 2, 65], ["Игла и параллельные прямые", 1, 65], ["Три стрелка", 2, 66], ["Шары в урне", 2, 66], ["Таблица распределения дискретного вектора", 5, 66], ["Сумма двух геометрических СВ", 5, 67], ["Дискретное распределение с неизвестной константой", 3, 67], ["Сумма двух пуассоновских СВ", 4, 68], ["Матожидание и дисперсия площади квадрата", 4, 68], ["Преобразование равномерной СВ — минус квадратный корень", 6, 68], ["Сумма двух равномерных СВ", 6, 69], ["Произведение двух равномерных СВ", 6, 69], ["Частное двух равномерных СВ", 6, 70], ["Произведение равномерной и дискретной СВ", 6, 70], ["Минимум независимых равномерных СВ", 7, 71], ["Максимум независимых равномерных СВ", 7, 71], ["Распределения по характеристическим функциям", 7, 71], ["Распределение выборочного среднего", 7, 72], ["Вероятность рождения не менее половины мальчиков", 8, 72], ["Условное матожидание по совместной плотности", 9, 73], ["Условное матожидание гауссовского вектора", 9, 73], ["Условное матожидание по таблице распределения", 9, 73], ["VaR — свойство строгой диверсификации", 10, 74], ["VaR при кредитовании одного заёмщика", 10, 75], ["VaR при кредитовании пяти заёмщиков", 10, 75]]]
+const names=['Базовые','Основные','Лекции','Семинары']
+const ratings=['Не проверял','Знаю','Повторить','Забыл']
+const tickets=topics.flatMap((group,g)=>group.map(([name,day,page],i)=>({id:'БОЛС'[g]+(i+1),name,day,page,g})))
+let marks={},group=-1,filter=-1,day=0
+try{marks=JSON.parse(localStorage.getItem(key+'-tickets'))||{}}catch{}
+function welcome(){
+ show('Для тебя · 1 января',`<div class="center">${giftIcon}<h2>Привет, котёнок! ♡</h2></div>
+ <p>С Новым годом, любимый! У меня для тебя есть ещё один маленький подарочек.</p>
+ <p>Я сейчас далеко и не могу сесть рядышком, спросить у тебя билет по терверу и поцеловать в макушку за правильный ответ. Поэтому я сделала тебе этот планер.</p>
+ <p>Давай по часу в день? Здесь можно разобраться в теории, порешать задачки и отметить, что ещё хочется повторить. А за каждый день тебя ждёт маленький сюрприз от меня.</p>
+ <p>И если ты что-то забудешь, ничего страшного. Попробуем ещё раз. Я в тебя очень верю и очень скучаю.</p>
+ <div class="center"><button class="primary" onclick="el('modal').close()">Обнимаю в ответ ♥</button></div>`)
+}
+function tab(open,which=0){
+ el('home').hidden=open;el('tracker').hidden=!open
+ el('ticketsTab').setAttribute('aria-pressed',open);el('homeTab').setAttribute('aria-pressed',!open)
+ if(open){group=filter=-1;day=which;track()}
+ window.scrollTo(0,0)
+}
+const covered=t=>t.g===0&&done(t.day-1)
+const state=t=>marks[t.id]||0
+function track(){
+ const count=tickets.filter(t=>state(t)===1).length
+ const pool=tickets.filter(t=>(group===-1||group===t.g)&&(!day||t.day===day))
+ const list=pool.filter(t=>filter===-1||state(t)===filter)
+ el('tracker').innerHTML=`<article><div class="tag">Подготовка к экзамену</div><h2>Знаю ${count} из 114</h2>
+ <progress max="114" value="${count}"></progress>
+ <p class="muted">Уроки охватывают базу. Остальные вопросы и задачи — дополнительный план по сборнику «Билеты тервер». Страницы указаны для раздела с ответами. После урока появится отметка «Пройдено». Оцени по памяти, что можешь рассказать или решить сам.</p>
+ <div class="filters"><select aria-label="Раздел" onchange="group=+this.value;track()">${['Все разделы',...names].map((n,i)=>'<option value="'+(i-1)+'" '+(i-1===group?'selected':'')+'>'+n+' · '+tickets.filter(t=>(i===0||t.g===i-1)&&state(t)===1).length+'/'+(i?topics[i-1].length:114)+'</option>').join('')}</select>
+ <select aria-label="День" onchange="day=+this.value;track()">${Array.from({length:11},(_,i)=>'<option value="'+i+'" '+(day===i?'selected':'')+'>'+(i?'День '+i:'Все дни')+'</option>').join('')}</select></div>
+ <div class="filters">${['Все',...ratings].map((n,i)=>'<button aria-pressed="'+(filter===i-1)+'" onclick="filter='+(i-1)+';track()">'+n+' · '+pool.filter(t=>i===0||state(t)===i-1).length+'</button>').join('')}</div>
+ <div id="rows">${list.map(t=>`<div class="ticket"><div><strong>${t.id}</strong> · ${t.name}<br><small>День ${t.day} · стр. ${t.page}${covered(t)?' · ✓ Пройдено':''}</small></div>
+ <select class="r${state(t)}" aria-label="Оценка ${t.id}" onchange="rate('${t.id}',+this.value)">${ratings.map((s,i)=>'<option value="'+i+'" '+(state(t)===i?'selected':'')+'>'+s+'</option>').join('')}</select></div>`).join('')||'<p>Здесь пока нет билетов. Выбери другой фильтр.</p>'}</div></article>`
+}
+function rate(id,v){
+ marks[id]=v
+ try{localStorage.setItem(key+'-tickets',JSON.stringify(marks))}catch{el('notice').textContent='Браузер заблокировал сохранение оценок.'}
+ if(!el('tracker').hidden)track()
+}
+el('modal').addEventListener('close',()=>{if(el('label').textContent.startsWith('Для тебя'))try{localStorage.setItem(key+'-hello','1')}catch{}})
+function intro(){
+ try{if(localStorage.getItem(key+'-hello'))return}catch{}
+ welcome()
+}
+
+if(!memories)dbAccess().then(usePhotos).catch(()=>{})
+render();intro()
 </script></html>
